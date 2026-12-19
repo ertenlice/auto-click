@@ -32,11 +32,12 @@ import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/1
 
 // 1) Crée un projet Firebase gratuit, puis colle ici la configuration de ton application Web.
 const firebaseConfig = {
-  apiKey: "REMPLACE_MOI",
-  authDomain: "REMPLACE_MOI.firebaseapp.com",
-  databaseURL: "https://REMPLACE_MOI-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "REMPLACE_MOI",
-  appId: "REMPLACE_MOI"
+  apiKey: "AIzaSyDJFzgJqSphDtFTeTM-ODmBn0A_soT-c2E",
+  authDomain: "click-battle-80273.firebaseapp.com",
+  // À compléter après création de la base Realtime Database dans Firebase.
+  databaseURL: "AJOUTE_ICI_L_URL_DE_TA_REALTIME_DATABASE",
+  projectId: "click-battle-80273",
+  appId: "1:841065693644:web:0f4ff99cdb686ce7839d69"
 };
 const $ = id => document.getElementById(id);
 const configured = Object.values(firebaseConfig).every(v => v && !v.includes("REMPLACE_MOI"));
