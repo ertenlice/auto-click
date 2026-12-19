@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1c"><title>CLICK BATTLE — Le duel des clics</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1c;--panel:#131b31;--muted:#9ba9c7;--cyan:#5ee7ff;--pink:#ff5ca8;--gold:#ffd66b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#25376a 0,transparent 55%),var(--bg);color:#f7f8ff;font-family:Inter,system-ui,Segoe UI,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:26px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:1000;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}.live{font-size:12px;color:#8cffc5;border:1px solid #2c795b;border-radius:30px;padding:7px 11px}
+.hero{text-align:center;padding:35px 0 22px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(34px,8vw,64px);line-height:1;margin:13px 0}.hero p{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#182440,#11182b);border:1px solid #293755;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}
+.join{display:flex;gap:10px;max-width:510px;margin:0 auto}.join input{min-width:0;flex:1;background:#0b1224;border:1px solid #354565;border-radius:12px;padding:14px;color:white;font-size:16px;outline:none}.join input:focus{border-color:var(--cyan)}button{border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;color:#08101d;background:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}
+.game{display:none;margin-top:18px;text-align:center}.score-label{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:800}.score{font-size:clamp(54px,13vw,88px);font-weight:1000;line-height:1.15;font-variant-numeric:tabular-nums}.clicker{width:min(260px,70vw);height:min(260px,70vw);border-radius:50%;margin:16px auto 12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#8df4ff,#17a9d2 55%,#17618d);box-shadow:0 0 0 12px #35c9ef18,0 15px 50px #00c8ff55,inset 0 -12px 25px #003c68;color:#061324;font-size:34px;transition:transform .07s}.clicker:active{transform:scale(.94)}.stats{display:flex;justify-content:center;gap:28px;color:var(--muted);font-size:13px}.stats strong{display:block;color:white;font-size:21px}.leader{margin-top:20px}.leader h2{margin:0 0 15px;font-size:19px}.rank{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid #29344e}.rank:first-of-type{border-top:0}.medal{font-size:20px}.player{font-weight:750;overflow:hidden;text-overflow:ellipsis}.points{font-variant-numeric:tabular-nums;color:var(--cyan);font-weight:900}.hint,.status{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}.error{color:#ff9eae}.self{color:var(--gold)}.footer{text-align:center;color:#64718d;font-size:11px;margin-top:22px}
+@media(max-width:520px){main{padding:18px 13px 35px}.panel{padding:17px}.join{flex-direction:column}.join button{width:100%}.hero{padding:29px 0 19px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="logo">⚡ CLICK BATTLE</div><div class="live" id="live">● CONNEXION…</div></header>
+<section class="hero"><div class="eyebrow">LE DUEL DES CLICS</div><h1>CLIQUE. GRIMPE.<br>DOMINE.</h1><p>Un seul objectif : faire exploser ton compteur.</p></section>
+<section class="panel">
+  <form class="join" id="join"><input id="pseudo" maxlength="18" minlength="2" placeholder="Choisis ton pseudo…" autocomplete="nickname" required><button id="joinBtn">REJOINDRE</button></form>
+  <div class="game" id="game"><div class="score-label">TES CLICS</div><div class="score" id="score">0</div><button class="clicker" id="clicker" aria-label="Cliquer">TAP !</button><div class="stats"><div><strong id="cps">0.0</strong> CLICS / SEC</div><div><strong id="players">—</strong> EN LIGNE</div></div></div>
+  <div class="status" id="status">Entre un pseudo pour rejoindre la partie.</div>
+</section>
+<section class="panel leader"><h2>🏆 Classement en direct</h2><div id="ranking"><div class="hint">Le classement apparaîtra dès que la connexion sera configurée.</div></div></section>
+<div class="footer">Les scores sont synchronisés en direct entre les joueurs. Joue fair-play ✨</div>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getDatabase, ref, onValue, runTransaction, onDisconnect, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// 1) Crée un projet Firebase gratuit, puis colle ici la configuration de ton application Web.
+const firebaseConfig = {
+  apiKey: "REMPLACE_MOI",
+  authDomain: "REMPLACE_MOI.firebaseapp.com",
+  databaseURL: "https://REMPLACE_MOI-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "REMPLACE_MOI",
+  appId: "REMPLACE_MOI"
+};
+const $ = id => document.getElementById(id);
+const configured = Object.values(firebaseConfig).every(v => v && !v.includes("REMPLACE_MOI"));
+let db, uid, pseudo = "", myScore = 0, clicks = 0, started = 0, onlineRef;
+const localKey = "click-battle-player";
+function setStatus(s,err=false){$("status").textContent=s;$("status").classList.toggle("error",err)}
+function render(players){
+  const entries=Object.entries(players||{}).filter(([,p])=>p && typeof p.score==="number").sort((a,b)=>b[1].score-a[1].score).slice(0,50);
+  $("ranking").innerHTML=entries.length?entries.map(([id,p],i)=>'<div class="rank"><div class="medal">'+(["🥇","🥈","🥉"][i]||("#"+(i+1)))+'</div><div class="player '+(id===uid?"self":"")+'">'+escapeHtml(p.name||"Joueur")+(id===uid?" (toi)":"")+'</div><div class="points">'+p.score.toLocaleString("fr-FR")+'</div></div>').join(""):'<div class="hint">Aucun joueur pour le moment. À toi d’ouvrir le bal !</div>';
+  $("players").textContent=Object.values(players||{}).filter(p=>p && p.online).length;
+  if(uid && players?.[uid]){myScore=players[uid].score||0;$("score").textContent=myScore.toLocaleString("fr-FR")}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("join").addEventListener("submit",async e=>{
+ e.preventDefault(); if(!configured){setStatus("Firebase n’est pas encore configuré. Consulte le README du dépôt.",true);return}
+ const name=$("pseudo").value.trim().replace(/\s+/g," ");if(name.length<2)return;
+ $("joinBtn").disabled=true;
+ try{
+  const cred=await signInAnonymously(getAuth(initializeApp(firebaseConfig)));uid=cred.user.uid;db=getDatabase();
+  pseudo=name;const playerRef=ref(db,"players/"+uid);
+  await runTransaction(playerRef,current=>({name:pseudo,score:current?.score||0,online:true,lastSeen:Date.now()}));
+  onlineRef=playerRef;await onDisconnect(playerRef.child("online")).set(false);
+  $("join").style.display="none";$("game").style.display="block";$("live").textContent="● EN DIRECT";$("live").style.color="#8cffc5";
+  onValue(ref(db,"players"),snap=>render(snap.val()));
+  setStatus("Tu es dans la partie. Fais le meilleur score !");
+ }catch(err){console.error(err);setStatus("Connexion impossible : "+err.message,true);$("joinBtn").disabled=false}
+});
+$("clicker").addEventListener("click",async()=>{
+ if(!uid||!db)return;clicks++;if(!started)started=Date.now();$("score").textContent=(myScore+clicks).toLocaleString("fr-FR");
+ const now=Date.now();$("cps").textContent=(clicks/Math.max(1,(now-started)/1000)).toFixed(1);
+ if(clicks%5===0){const delta=clicks;clicks=0;try{await runTransaction(ref(db,"players/"+uid+"/score"),v=>(v||0)+delta);myScore+=delta}catch(e){clicks+=delta;setStatus("Erreur de synchronisation, réessaie.",true)}}
+});
+if(!configured){$("live").textContent="● CONFIGURATION REQUISE";$("live").style.color="#ffd66b";$("joinBtn").disabled=true;setStatus("Le site est prêt, mais le mode multijoueur nécessite les clés Firebase. Suis les étapes du README.",true)}
+</script></body></html>
