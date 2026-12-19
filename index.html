@@ -59,7 +59,7 @@ $("join").addEventListener("submit",async e=>{
   const cred=await signInAnonymously(getAuth(initializeApp(firebaseConfig)));uid=cred.user.uid;db=getDatabase();
   pseudo=name;const playerRef=ref(db,"players/"+uid);
   await runTransaction(playerRef,current=>({name:pseudo,score:current?.score||0,online:true,lastSeen:Date.now()}));
-  onlineRef=playerRef;await onDisconnect(playerRef.child("online")).set(false);
+  onlineRef=playerRef;await onDisconnect(child(playerRef,"online")).set(false);
   $("join").style.display="none";$("game").style.display="block";$("live").textContent="● EN DIRECT";$("live").style.color="#8cffc5";
   onValue(ref(db,"players"),snap=>render(snap.val()));
   setStatus("Tu es dans la partie. Fais le meilleur score !");
