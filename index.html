@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d1c"><title>CLICK BATTLE — Le duel des clics</title>
+<meta name="theme-color" content="#090d1c"><meta name="description" content="AUTO CLICK : le jeu de clics multijoueur avec classement en direct."><title>AUTO CLICK — Le duel des clics</title>
 <style>
 :root{color-scheme:dark;--bg:#090d1c;--panel:#131b31;--muted:#9ba9c7;--cyan:#5ee7ff;--pink:#ff5ca8;--gold:#ffd66b}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#25376a 0,transparent 55%),var(--bg);color:#f7f8ff;font-family:Inter,system-ui,Segoe UI,sans-serif}
@@ -15,7 +15,7 @@ main{width:min(920px,100%);margin:auto;padding:26px 18px 48px}.top{display:flex;
 </style>
 </head>
 <body><main>
-<header class="top"><div class="logo">⚡ CLICK BATTLE</div><div class="live" id="live">● CONNEXION…</div></header>
+<header class="top"><div class="logo">⚡ AUTO CLICK</div><div class="live" id="live">● CONNEXION…</div></header>
 <section class="hero"><div class="eyebrow">LE DUEL DES CLICS</div><h1>CLIQUE. GRIMPE.<br>DOMINE.</h1><p>Un seul objectif : faire exploser ton compteur.</p></section>
 <section class="panel">
   <div id="authBox"><div class="auth-tabs"><button type="button" id="loginTab" class="active">SE CONNECTER</button><button type="button" id="registerTab">CRÉER UN COMPTE</button><button type="button" id="guestTab">JOUER EN INVITÉ</button></div><form class="auth-form" id="loginForm"><input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required><input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button id="loginBtn">SE CONNECTER</button></form><form class="auth-form" id="registerForm" hidden><input id="registerName" maxlength="18" minlength="2" placeholder="Choisis ton pseudo" autocomplete="nickname" required><input id="registerEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required><input id="registerPassword" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" autocomplete="new-password" required><button id="registerBtn">CRÉER MON COMPTE</button></form><form class="auth-form" id="guestForm" hidden><input id="guestName" maxlength="18" minlength="2" placeholder="Ton pseudo de joueur" autocomplete="nickname" required><button id="guestBtn">JOUER SANS COMPTE</button><p class="guest-note">En invité, ton pseudo et ton score restent liés à cet appareil/navigateur. Crée un compte pour retrouver ta progression sur mobile et PC.</p></form></div>
