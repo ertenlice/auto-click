@@ -9,7 +9,7 @@
 main{width:min(920px,100%);margin:auto;padding:26px 18px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-weight:1000;letter-spacing:2px;font-size:clamp(20px,4vw,30px)}.live{font-size:12px;color:#8cffc5;border:1px solid #2c795b;border-radius:30px;padding:7px 11px}
 .hero{text-align:center;padding:35px 0 22px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(34px,8vw,64px);line-height:1;margin:13px 0}.hero p{color:var(--muted);margin:0}
 .panel{background:linear-gradient(145deg,#182440,#11182b);border:1px solid #293755;border-radius:22px;padding:22px;box-shadow:0 18px 55px #0005}
-.join{display:flex;gap:10px;max-width:510px;margin:0 auto}.join input{min-width:0;flex:1;background:#0b1224;border:1px solid #354565;border-radius:12px;padding:14px;color:white;font-size:16px;outline:none}.join input:focus{border-color:var(--cyan)}button{border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;color:#08101d;background:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}
+.join{display:flex;flex-direction:column;gap:10px;max-width:510px;margin:0 auto}.join input{width:100%;background:#0b1224;border:1px solid #354565;border-radius:12px;padding:14px;color:white;font-size:16px;outline:none}.auth-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:650px;margin:0 auto 16px}.auth-tabs button{font-size:12px;padding:12px 8px;background:#273653;color:#eaf3ff}.auth-tabs button.active{background:var(--cyan);color:#08101d}.auth-form{max-width:510px;margin:auto}.auth-form[hidden]{display:none!important}.auth-form input{width:100%;margin-bottom:10px;background:#0b1224;border:1px solid #354565;border-radius:12px;padding:14px;color:white;font-size:16px}.auth-form button{width:100%}.guest-note{font-size:12px;color:var(--muted);text-align:center;margin:10px 0}.accountbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;color:var(--muted);font-size:13px}.accountbar button{padding:8px 12px;background:#273653;color:#fff}.join input{min-width:0;flex:1;background:#0b1224;border:1px solid #354565;border-radius:12px;padding:14px;color:white;font-size:16px;outline:none}.join input:focus{border-color:var(--cyan)}button{border:0;border-radius:12px;padding:13px 18px;font-weight:900;cursor:pointer;color:#08101d;background:var(--cyan)}button:disabled{opacity:.45;cursor:not-allowed}
 .game{display:none;margin-top:18px;text-align:center}.score-label{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:800}.score{font-size:clamp(54px,13vw,88px);font-weight:1000;line-height:1.15;font-variant-numeric:tabular-nums}.clicker{width:min(260px,70vw);height:min(260px,70vw);border-radius:50%;margin:16px auto 12px;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#8df4ff,#17a9d2 55%,#17618d);box-shadow:0 0 0 12px #35c9ef18,0 15px 50px #00c8ff55,inset 0 -12px 25px #003c68;color:#061324;font-size:34px;transition:transform .07s}.clicker:active{transform:scale(.94)}.stats{display:flex;justify-content:center;gap:28px;color:var(--muted);font-size:13px}.stats strong{display:block;color:white;font-size:21px}.leader{margin-top:20px}.leader h2{margin:0 0 15px;font-size:19px}.rank{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid #29344e}.rank:first-of-type{border-top:0}.medal{font-size:20px}.player{font-weight:750;overflow:hidden;text-overflow:ellipsis}.points{font-variant-numeric:tabular-nums;color:var(--cyan);font-weight:900}.hint,.status{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}.error{color:#ff9eae}.self{color:var(--gold)}.footer{text-align:center;color:#64718d;font-size:11px;margin-top:22px}
 @media(max-width:520px){main{padding:18px 13px 35px}.panel{padding:17px}.join button{width:100%}.hero{padding:29px 0 19px}}
 </style>
@@ -18,7 +18,7 @@ main{width:min(920px,100%);margin:auto;padding:26px 18px 48px}.top{display:flex;
 <header class="top"><div class="logo">⚡ CLICK BATTLE</div><div class="live" id="live">● CONNEXION…</div></header>
 <section class="hero"><div class="eyebrow">LE DUEL DES CLICS</div><h1>CLIQUE. GRIMPE.<br>DOMINE.</h1><p>Un seul objectif : faire exploser ton compteur.</p></section>
 <section class="panel">
-  <div id="authBox"><div class="auth-tabs"><button type="button" id="loginTab" class="active">SE CONNECTER</button><button type="button" id="registerTab">CRÉER UN COMPTE</button></div><form class="join" id="join"><input id="pseudo" maxlength="18" minlength="2" placeholder="Ton pseudo (nouveau compte)" autocomplete="nickname" required style="display:none"><input id="email" type="email" placeholder="Adresse e-mail" autocomplete="email" required><input id="password" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password" required><button id="joinBtn">SE CONNECTER</button></form></div>
+  <div id="authBox"><div class="auth-tabs"><button type="button" id="loginTab" class="active">SE CONNECTER</button><button type="button" id="registerTab">CRÉER UN COMPTE</button><button type="button" id="guestTab">JOUER EN INVITÉ</button></div><form class="auth-form" id="loginForm"><input id="loginEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required><input id="loginPassword" type="password" placeholder="Mot de passe" autocomplete="current-password" required><button id="loginBtn">SE CONNECTER</button></form><form class="auth-form" id="registerForm" hidden><input id="registerName" maxlength="18" minlength="2" placeholder="Choisis ton pseudo" autocomplete="nickname" required><input id="registerEmail" type="email" placeholder="Adresse e-mail" autocomplete="email" required><input id="registerPassword" type="password" minlength="6" placeholder="Mot de passe (6 caractères minimum)" autocomplete="new-password" required><button id="registerBtn">CRÉER MON COMPTE</button></form><form class="auth-form" id="guestForm" hidden><input id="guestName" maxlength="18" minlength="2" placeholder="Ton pseudo de joueur" autocomplete="nickname" required><button id="guestBtn">JOUER SANS COMPTE</button><p class="guest-note">En invité, ton pseudo et ton score restent liés à cet appareil/navigateur. Crée un compte pour retrouver ta progression sur mobile et PC.</p></form></div>
   <div class="game" id="game"><div class="accountbar"><span id="accountName"></span><button type="button" id="logoutBtn">DÉCONNEXION</button></div><div class="score-label">TES CLICS</div><div class="score" id="score">0</div><button class="clicker" id="clicker" aria-label="Cliquer">TAP !</button><div class="stats"><div><strong id="cps">0.0</strong> CLICS / SEC</div><div><strong id="players">—</strong> EN LIGNE</div></div></div>
   <div class="status" id="status">Entre un pseudo pour rejoindre la partie.</div>
 </section>
@@ -28,85 +28,22 @@ main{width:min(920px,100%);margin:auto;padding:26px 18px 48px}.top{display:flex;
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getDatabase, ref, onValue, runTransaction, onDisconnect, get } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDJFzgJqSphDtFTeTM-ODmBn0A_soT-c2E",
-  authDomain: "click-battle-80273.firebaseapp.com",
-  databaseURL: "https://click-battle-80273-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "click-battle-80273",
-  appId: "1:841065693644:web:0f4ff99cdb686ce7839d69"
-};
-const $ = id => document.getElementById(id);
-const configured = Boolean(firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId && firebaseConfig.appId && /^https:\/\//.test(firebaseConfig.databaseURL));
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-let db = getDatabase(app), uid, pseudo = "", myScore = 0, clicks = 0, started = 0, connectedUid = null, authMode = "login";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyDJFzgJqSphDtFTeTM-ODmBn0A_soT-c2E",authDomain:"click-battle-80273.firebaseapp.com",databaseURL:"https://click-battle-80273-default-rtdb.europe-west1.firebasedatabase.app",projectId:"click-battle-80273",appId:"1:841065693644:web:0f4ff99cdb686ce7839d69"};
+const $=id=>document.getElementById(id), configured=/^https:\/\//.test(firebaseConfig.databaseURL);
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+let uid=null,pseudo="",myScore=0,clicks=0,started=0,connectedUid=null,playersListener=false;
 function setStatus(s,err=false){$("status").textContent=s;$("status").classList.toggle("error",err)}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(players){
-  const entries=Object.entries(players||{}).filter(([,p])=>p && typeof p.score==="number").sort((a,b)=>b[1].score-a[1].score).slice(0,50);
-  $("ranking").innerHTML=entries.length?entries.map(([id,p],i)=>'<div class="rank"><div class="medal">'+(["🥇","🥈","🥉"][i]||("#"+(i+1)))+'</div><div class="player '+(id===uid?"self":"")+'">'+escapeHtml(p.name||"Joueur")+(id===uid?" (toi)":"")+'</div><div class="points">'+p.score.toLocaleString("fr-FR")+'</div></div>').join(""):'<div class="hint">Aucun joueur pour le moment. À toi d’ouvrir le bal !</div>';
-  $("players").textContent=Object.values(players||{}).filter(p=>p && p.online).length;
-  if(uid && players?.[uid]){myScore=players[uid].score||0;$("score").textContent=myScore.toLocaleString("fr-FR")}
-}
-function setMode(mode){
-  authMode=mode;
-  $("loginTab").classList.toggle("active",mode==="login");
-  $("registerTab").classList.toggle("active",mode==="register");
-  $("pseudo").style.display=mode==="register"?"block":"none";
-  $("pseudo").required=mode==="register";
-  $("joinBtn").textContent=mode==="register"?"CRÉER MON COMPTE":"SE CONNECTER";
-  $("password").autocomplete=mode==="register"?"new-password":"current-password";
-}
-$("loginTab").addEventListener("click",()=>setMode("login"));
-$("registerTab").addEventListener("click",()=>setMode("register"));
-async function connectPlayer(user, requestedName){
-  if(connectedUid===user.uid)return;
-  connectedUid=user.uid;uid=user.uid;
-  const playerRef=ref(db,"players/"+uid);
-  const snap=await get(playerRef);
-  const saved=snap.val();
-  pseudo=requestedName || (saved && saved.name) || (user.email?user.email.split("@")[0]:"Joueur");
-  await runTransaction(playerRef,current=>({name:current?.name||pseudo,score:current?.score||0,online:true,lastSeen:Date.now()}));
-  await onDisconnect(ref(db,"players/"+uid+"/online")).set(false);
-  $("accountName").textContent="Connecté : "+pseudo;
-  $("authBox").style.display="none";$("game").style.display="block";
-  $("live").textContent="● EN DIRECT";$("live").style.color="#8cffc5";
-  onValue(ref(db,"players"),snap=>render(snap.val()));
-  setStatus("Compte connecté. Ton score est associé à ce compte sur tous tes appareils.");
-}
-$("join").addEventListener("submit",async e=>{
- e.preventDefault();if(!configured){setStatus("Firebase n’est pas configuré.",true);return}
- const email=$("email").value.trim(), password=$("password").value;
- const name=$("pseudo").value.trim().replace(/\s+/g," ");
- if(authMode==="register" && name.length<2){setStatus("Choisis un pseudo d'au moins 2 caractères.",true);return}
- $("joinBtn").disabled=true;
- try{
-  let credential;
-  if(authMode==="register")credential=await createUserWithEmailAndPassword(auth,email,password);
-  else credential=await signInWithEmailAndPassword(auth,email,password);
-  await connectPlayer(credential.user,authMode==="register"?name:null);
- }catch(err){
-  console.error(err);
-  const messages={"auth/email-already-in-use":"Cette adresse e-mail possède déjà un compte. Connecte-toi plutôt.","auth/invalid-credential":"Adresse e-mail ou mot de passe incorrect.","auth/weak-password":"Le mot de passe doit contenir au moins 6 caractères.","auth/invalid-email":"Adresse e-mail invalide.","auth/operation-not-allowed":"Active le fournisseur E-mail/Mot de passe dans Firebase Authentication."};
-  setStatus(messages[err.code]||("Connexion impossible : "+err.message),true);
- }finally{$("joinBtn").disabled=false}
-});
-$("logoutBtn").addEventListener("click",async()=>{
- try{await signOut(auth);connectedUid=null;uid=null;$("game").style.display="none";$("authBox").style.display="block";$("live").textContent="● DÉCONNECTÉ";setStatus("Tu es déconnecté. Connecte-toi pour retrouver ton compte.");}
- catch(err){setStatus("Déconnexion impossible : "+err.message,true)}
-});
-onAuthStateChanged(auth,async user=>{
- if(!user)return;
- if(user.isAnonymous){await signOut(auth);return}
- try{await connectPlayer(user,null)}catch(err){console.error(err);setStatus("Reconnexion impossible : "+err.message,true)}
-});
-if(!configured){$("live").textContent="● CONFIGURATION REQUISE";$("live").style.color="#ffd66b";$("joinBtn").disabled=true;setStatus("Firebase n’est pas encore configuré.",true)}
-$("clicker").addEventListener("click",async()=>{
- if(!uid||!db)return;clicks++;if(!started)started=Date.now();$("score").textContent=(myScore+clicks).toLocaleString("fr-FR");
- const now=Date.now();$("cps").textContent=(clicks/Math.max(1,(now-started)/1000)).toFixed(1);
- if(clicks%5===0){const delta=clicks;clicks=0;try{await runTransaction(ref(db,"players/"+uid+"/score"),v=>(v||0)+delta);myScore+=delta}catch(e){clicks+=delta;setStatus("Erreur de synchronisation, réessaie.",true)}}
-});
-if(!configured){$("live").textContent="● CONFIGURATION REQUISE";$("live").style.color="#ffd66b";$("joinBtn").disabled=true;setStatus("Le site est prêt, mais le mode multijoueur nécessite les clés Firebase. Suis les étapes du README.",true)}
+function showAuth(mode){["login","register","guest"].forEach(m=>{$(m+"Form").hidden=m!==mode;$(m+"Tab").classList.toggle("active",m===mode)})}
+function render(players){const entries=Object.entries(players||{}).filter(([,p])=>p&&typeof p.score==="number").sort((a,b)=>b[1].score-a[1].score).slice(0,50);$("ranking").innerHTML=entries.length?entries.map(([id,p],i)=>'<div class="rank"><div class="medal">'+(["🥇","🥈","🥉"][i]||("#"+(i+1)))+'</div><div class="player '+(id===uid?"self":"")+'">'+escapeHtml(p.name||"Joueur")+(id===uid?" (toi)":"")+'</div><div class="points">'+p.score.toLocaleString("fr-FR")+'</div></div>').join(""):'<div class="hint">Aucun joueur pour le moment. À toi d’ouvrir le bal !</div>';$("players").textContent=Object.values(players||{}).filter(p=>p&&p.online).length;if(uid&&players?.[uid]){myScore=players[uid].score||0;$("score").textContent=myScore.toLocaleString("fr-FR")}}
+async function connectPlayer(user,requestedName){if(connectedUid===user.uid)return;connectedUid=user.uid;uid=user.uid;const playerRef=ref(db,"players/"+uid),snap=await get(playerRef),saved=snap.val();pseudo=requestedName||(saved&&saved.name)||(user.email?user.email.split("@")[0]:"Invité");await runTransaction(playerRef,current=>({name:current?.name||pseudo,score:current?.score||0,online:true,lastSeen:Date.now()}));await onDisconnect(ref(db,"players/"+uid+"/online")).set(false);$("accountName").textContent=(user.isAnonymous?"Invité : ":"Compte : ")+pseudo;$("authBox").style.display="none";$("game").style.display="block";$("live").textContent="● EN DIRECT";$("live").style.color="#8cffc5";if(!playersListener){playersListener=true;onValue(ref(db,"players"),snap=>render(snap.val()))}setStatus(user.isAnonymous?"Tu joues en invité. Pour conserver ton score sur plusieurs appareils, crée un compte.":"Connecté : ton score est associé à ce compte sur tous tes appareils.")}
+$("loginTab").addEventListener("click",()=>showAuth("login"));$("registerTab").addEventListener("click",()=>showAuth("register"));$("guestTab").addEventListener("click",()=>showAuth("guest"));
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginBtn").disabled=true;try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}catch(err){const msg={"auth/invalid-credential":"Adresse e-mail ou mot de passe incorrect.","auth/operation-not-allowed":"Active Adresse e-mail/Mot de passe dans Firebase Authentication."};setStatus(msg[err.code]||("Connexion impossible : "+err.message),true)}finally{$("loginBtn").disabled=false}});
+$("registerForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("registerName").value.trim().replace(/\s+/g," ");if(name.length<2){setStatus("Choisis un pseudo d'au moins 2 caractères.",true);return}$("registerBtn").disabled=true;try{const c=await createUserWithEmailAndPassword(auth,$("registerEmail").value.trim(),$("registerPassword").value);await connectPlayer(c.user,name)}catch(err){const msg={"auth/email-already-in-use":"Cette adresse e-mail possède déjà un compte. Connecte-toi.","auth/weak-password":"Le mot de passe doit contenir au moins 6 caractères.","auth/invalid-email":"Adresse e-mail invalide.","auth/operation-not-allowed":"Active Adresse e-mail/Mot de passe dans Firebase Authentication."};setStatus(msg[err.code]||("Création impossible : "+err.message),true)}finally{$("registerBtn").disabled=false}});
+$("guestForm").addEventListener("submit",async e=>{e.preventDefault();const name=$("guestName").value.trim().replace(/\s+/g," ");if(name.length<2){setStatus("Choisis un pseudo d'au moins 2 caractères.",true);return}$("guestBtn").disabled=true;try{const c=await signInAnonymously(auth);await connectPlayer(c.user,name)}catch(err){setStatus("Mode invité impossible : "+err.message,true)}finally{$("guestBtn").disabled=false}});
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);connectedUid=null;uid=null;$("game").style.display="none";$("authBox").style.display="block";showAuth("login");$("live").textContent="● DÉCONNECTÉ";setStatus("Déconnecté. Tu peux te reconnecter, créer un compte ou jouer en invité.")}catch(err){setStatus("Déconnexion impossible : "+err.message,true)}});
+onAuthStateChanged(auth,async user=>{if(!user)return;try{await connectPlayer(user,null)}catch(err){console.error(err);setStatus("Reconnexion impossible : "+err.message,true)}});
+$("clicker").addEventListener("click",async()=>{if(!uid)return;clicks++;if(!started)started=Date.now();$("score").textContent=(myScore+clicks).toLocaleString("fr-FR");const now=Date.now();$("cps").textContent=(clicks/Math.max(1,(now-started)/1000)).toFixed(1);if(clicks%5===0){const delta=clicks;clicks=0;try{await runTransaction(ref(db,"players/"+uid+"/score"),v=>(v||0)+delta);myScore+=delta}catch(e){clicks+=delta;setStatus("Erreur de synchronisation, réessaie.",true)}}});
+if(!configured){$("live").textContent="● CONFIGURATION REQUISE";$("joinBtn")?.setAttribute("disabled","");setStatus("Firebase n’est pas encore configuré.",true)}
 </script></body></html>
