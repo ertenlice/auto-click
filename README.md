@@ -1,12 +1,12 @@
-# CLICK BATTLE ⚡
+# AUTO CLICK ⚡
 
-Mini-jeu de clic multijoueur : chacun choisit un pseudo, clique sur le gros bouton et apparaît dans le classement partagé en direct.
+Jeu de clic multijoueur : chacun choisit un pseudo, clique sur le gros bouton et apparaît dans le classement partagé en direct.
 
 ## Mise en ligne
 
 1. Dans GitHub, ouvre **Settings → Pages**.
 2. Dans **Build and deployment**, choisis **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis **Save**.
-3. Le site sera publié à l'adresse : https://ertenlice.github.io/click-battle/
+3. Le site sera publié à l'adresse : https://ertenlice.github.io/auto-click/
 
 ## Activer le mode multijoueur (Firebase gratuit)
 
