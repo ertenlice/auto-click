@@ -30,6 +30,21 @@ main{width:min(920px,100%);margin:auto;padding:26px 18px 48px}.top{display:flex;
 document.addEventListener("DOMContentLoaded",()=>{
   const form=document.getElementById("loginForm"),status=document.getElementById("status");
   if(!form||!status)return;
+  /* Les onglets restent fonctionnels même si le module Firebase échoue à se charger. */
+  const tabs=["login","register","guest"];
+  tabs.forEach(mode=>{
+    const tab=document.getElementById(mode+"Tab");
+    if(tab)tab.addEventListener("click",()=>{
+      tabs.forEach(name=>{
+        const panel=document.getElementById(name+"Form");
+        const button=document.getElementById(name+"Tab");
+        if(panel)panel.hidden=name!==mode;
+        if(button)button.classList.toggle("active",name===mode);
+      });
+      status.textContent=mode==="login"?"Connecte-toi avec ton adresse e-mail et ton mot de passe.":mode==="register"?"Création de compte : choisis un pseudo, une adresse e-mail et un mot de passe.":"Mode invité : choisis ton pseudo pour jouer.";
+      status.classList.remove("error");
+    });
+  });
   form.addEventListener("submit",()=>{
     status.classList.remove("error");
     status.textContent="Tentative de connexion… Vérification auprès de Firebase.";
