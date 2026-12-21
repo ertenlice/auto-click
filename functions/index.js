@@ -61,7 +61,7 @@ exports.registerClicks = onCall({ region: REGION, enforceAppCheck: false }, asyn
     const start = Number(current && current.windowStart) || now;
     const used = now - start >= 1000 ? 0 : Number(current && current.count) || 0;
     if (used + count > MAX_CLICKS_PER_SECOND) return;
-    return { windowStart: now - (now - start >= 1000 ? 0 : 0), count: used + count };
+    return { windowStart: now - (now - start >= 1000 ? 0 : now - start), count: used + count };
   });
 
   if (!limitResult.committed) {
