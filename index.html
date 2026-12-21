@@ -45,18 +45,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       status.classList.remove("error");
     });
   });
-  form.addEventListener("submit",event=>{
-    /* Empêche le rechargement natif si le module Firebase n’a pas réussi à s’attacher. */
-    event.preventDefault();
-    status.classList.remove("error");
-    status.textContent="Tentative de connexion… Vérification auprès de Firebase.";
-    window.setTimeout(()=>{
-      if(status.textContent==="Tentative de connexion… Vérification auprès de Firebase."){
-        status.textContent="La connexion ne répond pas. Le script Firebase ne semble pas avoir terminé : recharge la page (Ctrl+F5) et réessaie.";
-        status.classList.add("error");
-      }
-    },12000);
-  });
+  /* Le formulaire est géré par le module Firebase. Ne pas ajouter un second listener submit ici. */
   window.addEventListener("unhandledrejection",event=>{
     status.textContent="Erreur technique de connexion : "+(event.reason?.message||"échec du chargement Firebase");
     status.classList.add("error");
