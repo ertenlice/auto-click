@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "players": {
+      "$uid": {
+        ".read": true,
+        ".write": false,
+        "name": {
+          ".write": "auth != null && auth.uid === $uid && newData.isString() && newData.val().length <= 18"
+        },
+        "online": {
+          ".write": "auth != null && auth.uid === $uid && newData.isBoolean()"
+        },
+        "lastSeen": {
+          ".write": "auth != null && auth.uid === $uid && newData.isNumber()"
+        },
+        "recoveryClaimedBy": {
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+    "securityEvents": {
+      ".read": false,
+      ".write": false
+    },
+    "securityFlags": {
+      ".read": false,
+      ".write": false
+    },
+    "securityRateLimits": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}
